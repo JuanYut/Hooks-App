@@ -26,12 +26,19 @@ export type TaskAction =
     };
 
 export const getTasksInitialState = () => {
-  return {
-    todos: [],
-    completed: 0,
-    pending: 0,
-    length: 0,
-  };
+  const localStorageState = localStorage.getItem("tasks-state");
+
+  if (!localStorageState) {
+    return {
+      todos: [],
+      completed: 0,
+      pending: 0,
+      length: 0,
+    };
+  }
+
+  // ! Cuidado,porque el obj pudo haber sido manipulado.
+  return JSON.parse(localStorageState);
 };
 
 export const tasksReducer = (

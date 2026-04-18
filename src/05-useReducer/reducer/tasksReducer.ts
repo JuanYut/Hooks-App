@@ -1,3 +1,5 @@
+import * as z from "zod";
+
 interface Todo {
   id: number;
   text: string;
@@ -25,6 +27,19 @@ export type TaskAction =
       payload: number;
     };
 
+const TodoSchema = z.object({
+  id: z.number(),
+  text: z.string(),
+  completed: z.boolean(),
+});
+
+const TaskStateSchema = z.object({
+  todos: z.array(TodoSchema),
+  length: z.number(),
+  completed: z.number(),
+  pending: z.number(),
+});
+
 export const getTasksInitialState = () => {
   const localStorageState = localStorage.getItem("tasks-state");
 
@@ -37,8 +52,21 @@ export const getTasksInitialState = () => {
     };
   }
 
+  // Validar mendiante Zod
+  const result = TaskStateSchema.safeParse(JSON.parse(localStorageState));
+
+  if (result.error) {
+    console.error(result.error);
+    return {
+      todos: [],
+      completed: 0,
+      pending: 0,
+      length: 0,
+    };
+  }
+
   // ! Cuidado,porque el obj pudo haber sido manipulado.
-  return JSON.parse(localStorageState);
+  return result.data;
 };
 
 export const tasksReducer = (

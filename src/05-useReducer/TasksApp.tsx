@@ -37,7 +37,6 @@ export const TasksApp = () => {
   const {
     todos,
     completed: completedCount,
-    pending,
     length: totalCount,
   } = state;
 

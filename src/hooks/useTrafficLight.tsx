@@ -44,15 +44,15 @@ export const useTrafficLight = () => {
   }, [countdown, light]);
 
   return {
-    // Props
+    // Props (Propiedades)
     countdown,
     light,
     colors,
-    // Computed
+    // Computed (Calculos)
     percentage: countdown / 5 + 100,
     greenLight: light === "green" ? colors.green : "bg-gray-500",
     redLight: light === "red" ? colors.red : "bg-gray-500",
     yellowLight: light === "yellow" ? colors.yellow : "bg-gray-500",
-    // Methods
+    // Methods (Metodos)
   };
 };

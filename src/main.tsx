@@ -1,7 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
-import { MemoCounter } from "./06-memos/MemoCounter";
 // import HooksApp from "./HooksApp";
 // import { TrafficLight } from "./01-useState/TrafficLight";
 // import { TrafficLightWithEffect } from "./02-useEffect/TrafficLightWithEffect";
@@ -11,6 +10,8 @@ import { MemoCounter } from "./06-memos/MemoCounter";
 // import { TasksApp } from "./05-useReducer/TasksApp";
 // import { ScrambleWords } from "./05-useReducer/ScrambleWords";
 // import { MemoHook } from "./06-memos/MemoHook";
+// import { MemoCounter } from "./06-memos/MemoCounter";
+import { InstagramApp } from "./07-useOptimistic/InstagramApp";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -23,7 +24,8 @@ createRoot(document.getElementById("root")!).render(
       {/* <TasksApp /> */}
       {/* <ScrambleWords /> */}
       {/* <MemoHook /> */}
-      <MemoCounter />
+      {/* <MemoCounter /> */}
+      <InstagramApp />
     </div>
   </StrictMode>,
 );

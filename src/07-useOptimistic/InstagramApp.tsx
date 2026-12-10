@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useOptimistic, useState, useTransition } from "react";
 
 interface Comment {
   id: number;
@@ -6,26 +6,46 @@ interface Comment {
   optimistic?: boolean;
 }
 
+let lastId = 2;
+
 export const InstagramApp = () => {
+  const [isPending, startTransition] = useTransition();
+
   const [comments, setComments] = useState<Comment[]>([
     { id: 1, text: "¡Gran foto del gato loco!" },
     { id: 2, text: "Gato naranja 🧡" },
   ]);
 
+  const [optimisticComments, addOptimisticComment] = useOptimistic(
+    comments,
+    (currentComments, newCommentText: string) => {
+      lastId++;
+      return [
+        ...currentComments,
+        {
+          id: lastId,
+          text: newCommentText,
+          optimistic: true,
+        },
+      ];
+    },
+  );
+
   const handleAddComment = async (formData: FormData) => {
     const messageText = formData.get("post-message") as string;
-    console.log("Procesando nuevo comentario:", messageText);
 
-    await new Promise((resolve) => setTimeout(resolve, 3000));
-
-    setComments((prev) => [
-      ...prev,
-      {
-        id: new Date().getTime(),
-        text: messageText,
-      },
-    ]);
-    console.log("Mensaje grabado en BD.");
+    addOptimisticComment(messageText);
+    startTransition(async () => {
+      // Simular peticion HTTP.
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+      setComments((prev) => [
+        ...prev,
+        {
+          id: new Date().getTime(),
+          text: messageText,
+        },
+      ]);
+    });
   };
 
   return (
@@ -44,7 +64,7 @@ export const InstagramApp = () => {
 
       {/* Comentarios */}
       <ul className="flex flex-col items-start justify-center bg-gray-300 w-125 p-4">
-        {comments.map((comment) => (
+        {optimisticComments.map((comment) => (
           <li key={comment.id} className="flex items-center gap-2 mb-2">
             <div className="bg-blue-500 rounded-full w-10 h-10 flex items-center justify-center">
               <span className="text-white text-center">A</span>
@@ -71,8 +91,8 @@ export const InstagramApp = () => {
         />
         <button
           type="submit"
-          disabled={false}
-          className="bg-blue-500 text-white p-2 rounded-md w-full"
+          disabled={isPending}
+          className={`${isPending ? "bg-gray-500" : "bg-blue-500 "} text-white p-2 rounded-md w-full`}
         >
           Enviar
         </button>

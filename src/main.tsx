@@ -13,8 +13,9 @@ import "./index.css";
 // import { MemoHook } from "./06-memos/MemoHook";
 // import { MemoCounter } from "./06-memos/MemoCounter";
 // import { InstagramApp } from "./07-useOptimistic/InstagramApp";
-import { ClientInformation } from "./08-use-suspense/ClientInformation";
-import { getUserAction } from "./08-use-suspense/api/get-user.action";
+// import { ClientInformation } from "./08-use-suspense/ClientInformation";
+// import { getUserAction } from "./08-use-suspense/api/get-user.action";
+import { ProfessionalApp } from "./09-useContext/ProfessionalApp";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -30,7 +31,7 @@ createRoot(document.getElementById("root")!).render(
       {/* <MemoHook /> */}
       {/* <MemoCounter /> */}
       {/* <InstagramApp /> */}
-      <Suspense
+      {/* <Suspense
         fallback={
           <div className="bg-gradient flex flex-col">
             <h1>Cargando...</h1>
@@ -38,7 +39,8 @@ createRoot(document.getElementById("root")!).render(
         }
       >
         <ClientInformation getUser={getUserAction(1000)} />
-      </Suspense>
+      </Suspense> */}
+      <ProfessionalApp />
     </div>
   </StrictMode>,
 );

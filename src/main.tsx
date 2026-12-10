@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
+import { MemoCounter } from "./06-memos/MemoCounter";
 // import HooksApp from "./HooksApp";
 // import { TrafficLight } from "./01-useState/TrafficLight";
 // import { TrafficLightWithEffect } from "./02-useEffect/TrafficLightWithEffect";
@@ -9,7 +10,7 @@ import "./index.css";
 // import { FocusScreen } from "./04-useRef/FocusScreen";
 // import { TasksApp } from "./05-useReducer/TasksApp";
 // import { ScrambleWords } from "./05-useReducer/ScrambleWords";
-import { MemoHook } from "./06-memos/MemoHook";
+// import { MemoHook } from "./06-memos/MemoHook";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -21,7 +22,8 @@ createRoot(document.getElementById("root")!).render(
       {/* <FocusScreen /> */}
       {/* <TasksApp /> */}
       {/* <ScrambleWords /> */}
-      <MemoHook />
+      {/* <MemoHook /> */}
+      <MemoCounter />
     </div>
   </StrictMode>,
 );

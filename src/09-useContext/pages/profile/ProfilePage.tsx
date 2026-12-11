@@ -3,7 +3,7 @@ import { UserContext } from "@/09-useContext/context/UserContext";
 import { use } from "react";
 
 export const ProfilePage = () => {
-  const { user } = use(UserContext);
+  const { user, logout } = use(UserContext);
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen">
@@ -13,11 +13,13 @@ export const ProfilePage = () => {
       <p>{user?.about}</p>
       <hr />
 
-      <pre className="my-4 overflow-x-auto">
+      <pre className="my-4-w[80%] overflow-x-auto">
         {JSON.stringify({ user }, null, 2)}
       </pre>
 
-      <Button variant="destructive">Salir</Button>
+      <Button variant="destructive" onClick={logout}>
+        Salir
+      </Button>
     </div>
   );
 };

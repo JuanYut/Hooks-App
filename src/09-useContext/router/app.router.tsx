@@ -17,7 +17,7 @@ export const appRouter = createBrowserRouter([
     element: <LoginPage />,
   },
   {
-    path: "/login",
+    path: "*",
     element: <Navigate to="/" />,
   },
 ]);
